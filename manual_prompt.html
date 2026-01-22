@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>特別支援教育 手順書プロンプトメーカー | Assist AI</title>
+    <meta name="description" content="特別支援教育の生徒向けに、分かりやすい手順書を作成するためのAIプロンプトを生成します。">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&family=Noto+Sans+JP:wght@400;500;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="manual_style.css">
+</head>
+
+<body>
+    <div class="blob-bg">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <header>
+        <div class="header-nav" style="position: absolute; top: 1rem; right: 2rem;">
+            <a href="old_portfolio.html"
+                style="text-decoration: none; color: var(--text-muted); font-weight: 600; font-size: 0.9rem;">Portfolio</a>
+        </div>
+        <div class="brand">
+            <div class="icon-wrapper">📝</div>
+            <h1>手順書プロンプトメーカー</h1>
+            <p class="tagline">特別支援教育の「できた！」を支えるデザイン</p>
+        </div>
+    </header>
+
+    <main>
+        <form id="manual-form">
+            <!-- Basic Config -->
+            <section class="card">
+                <div class="section-title">
+                    <span class="icon">⚙️</span>
+                    <h2>基本設定</h2>
+                </div>
+
+                <div class="form-group">
+                    <label for="manual-title">手順書のタイトル</label>
+                    <input type="text" id="manual-title" placeholder="例：給食のじゅんび、手洗いのしかた" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="target-student">生徒の特性・配慮事項（オプション）</label>
+                    <textarea id="target-student" rows="2" placeholder="例：視覚情報の理解が得意、短い言葉を好む、見通しが必要"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="visual-style">視覚支援のスタイル</label>
+                    <select id="visual-style">
+                        <option value="simple pictograms and clear icons">シンプルなピクトグラム・アイコン</option>
+                        <option value="realistic photos of the actual classroom">実際の教室を模した写真素材風</option>
+                        <option value="cute illustrations with soft colors">優しい色使いのかわいいイラスト</option>
+                        <option value="high-contrast line drawings">コントラストの強い線画（弱視への配慮）</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="language-level">言葉のレベル</label>
+                    <select id="language-level">
+                        <option value="Simple sentences with Furigana">短い文章（ふりがな付き）</option>
+                        <option value="Hiragana only, very simple words">ひらがなのみ（極めて易しい言葉）</option>
+                        <option value="Keywords and Verbs only">キーワードと動詞のみ（簡潔な指示）</option>
+                        <option value="Conversational and encouraging tone">語りかけ、励ましのあるトーン</option>
+                    </select>
+                </div>
+            </section>
+
+            <!-- Steps -->
+            <section class="card">
+                <div class="section-title">
+                    <span class="icon">🚶‍♂️</span>
+                    <h2>各ステップの内容</h2>
+                </div>
+
+                <div id="steps-container">
+                    <!-- Steps will be added here via JS -->
+                    <div class="step-item">
+                        <div class="step-header">
+                            <span class="step-number">Step 1</span>
+                        </div>
+                        <div class="form-group">
+                            <label>行動の説明</label>
+                            <input type="text" class="step-desc" placeholder="例：せっけんを 手につける" required>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="button" id="add-step" class="add-step-btn">
+                    + ステップを追加する
+                </button>
+            </section>
+
+            <!-- Submit -->
+            <div class="action-area">
+                <button type="submit" class="primary-button">
+                    プロンプトを生成してコピーする ✨
+                </button>
+            </div>
+        </form>
+
+        <!-- Result -->
+        <section id="result-section" class="result-area">
+            <div class="result-header">
+                <h3>生成されたプロンプト</h3>
+                <button type="button" id="copy-btn" class="copy-button">コピー</button>
+            </div>
+            <pre id="prompt-output" class="prompt-output"></pre>
+            <div style="margin-top: 1rem; color: var(--text-muted); font-size: 0.85rem;">
+                <p>💡 使い方：このプロンプトをChatGPTやClaudeなどに貼り付けてください。視覚支援付きの手順書案が作成されます。</p>
+            </div>
+        </section>
+    </main>
+
+    <footer style="text-align: center; padding: 2rem; color: var(--text-muted); font-size: 0.9rem;">
+        <p>&copy; 2026 Assist AI Project | For Special Needs Education</p>
+    </footer>
+
+    <script src="manual_script.js"></script>
+</body>
+
+</html>
