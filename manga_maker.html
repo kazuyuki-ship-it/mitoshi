@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ja" class="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>4コマ漫画プロンプトジェネレーター | AIでストーリーを視覚化</title>
+    <meta name="description" content="AI画像生成（DALL-E 3やMidjourney）のための4コマ漫画プロンプトを簡単に作成。起承転結の構成に沿って、魅力的なストーリーを構築します。">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="4コマ漫画プロンプトジェネレーター">
+    <meta property="og:description" content="起承転結のストーリーをAIプロンプトに変換するクリエイティブツール。">
+    <meta property="og:type" content="website">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&family=Noto+Sans+JP:wght@400;500;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="bg-vignette"></div>
+    <div class="blob-bg"></div>
+
+    <header>
+        <div class="header-container">
+            <div class="brand">
+                <div class="manga-icon">
+                    <span class="p-one">P</span>
+                    <span class="p-two">M</span>
+                </div>
+                <div class="brand-text">
+                    <h1>Manga Prompt Maker</h1>
+                    <p class="tagline">起・承・転・結をデザインする</p>
+                </div>
+            </div>
+            <nav class="header-links">
+                <a href="old_portfolio.html" class="nav-link">Portfolio</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <section class="intro-section">
+            <p class="hero-text">AI画像生成のための<strong>構造化プロンプト</strong>を、<br>ストーリーの各フェーズに合わせて自動生成します。</p>
+        </section>
+
+        <form id="prompt-form" class="generator-container">
+            <!-- Global Configuration -->
+            <div class="config-grid card glass">
+                <div class="section-title">
+                    <span class="icon">✨</span>
+                    <h2>基本設定</h2>
+                </div>
+                <div class="input-row">
+                    <div class="input-box">
+                        <label for="theme">テーマ・舞台設定</label>
+                        <input type="text" id="theme" placeholder="例：放課後の教室、サイバーパンクな街" required>
+                    </div>
+                    <div class="input-box">
+                        <label for="style">アートスタイル</label>
+                        <select id="style">
+                            <option value="cute manga style, clean lines, vibrant colors">かわいい日常系漫画</option>
+                            <option value="dynamic shonen manga style, high contrast, speed lines">少年漫画風 (ダイナミック)
+                            </option>
+                            <option value="elegant shojo manga style, floral accents, soft lighting">少女漫画風 (エレガント)
+                            </option>
+                            <option value="classic black and white manga, screen tones, hand-drawn texture">モノクロ漫画風
+                            </option>
+                            <option value="modern webtoon style, soft cel shading, detailed backgrounds">ウェブトーン風
+                            </option>
+                            <option value="anime concept art, cinematic lighting, high-end production">アニメ系コンセプトアート
+                            </option>
+                        </select>
+                    </div>
+                </div>
+                <div class="input-box full-width">
+                    <label for="characters">キャラクター設定 (外見や性格)</label>
+                    <textarea id="characters" placeholder="例：黒髪の男子高校生。無愛想だが優しい。青いパーカーを着ている。" rows="2"></textarea>
+                </div>
+            </div>
+
+            <!-- Panel Grid -->
+            <div class="panels-container">
+                <div class="section-header">
+                    <span class="icon">🖼️</span>
+                    <h2>4コマの構成 (起承転結)</h2>
+                </div>
+
+                <div class="panels-grid">
+                    <!-- Panel 1: 起 -->
+                    <div class="panel-card glass" data-panel="1">
+                        <div class="panel-meta">
+                            <span class="panel-tag">起</span>
+                            <h3>Introduction</h3>
+                        </div>
+                        <div class="panel-input">
+                            <label for="panel1">状況の始まり</label>
+                            <textarea id="panel1" placeholder="どこで、誰が、何をしている？" required></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Panel 2: 承 -->
+                    <div class="panel-card glass" data-panel="2">
+                        <div class="panel-meta">
+                            <span class="panel-tag">承</span>
+                            <h3>Development</h3>
+                        </div>
+                        <div class="panel-input">
+                            <label for="panel2">出来事の進展</label>
+                            <textarea id="panel2" placeholder="何が起こり始める？" required></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Panel 3: 転 -->
+                    <div class="panel-card glass" data-panel="3">
+                        <div class="panel-meta">
+                            <span class="panel-tag">転</span>
+                            <h3>Twist</h3>
+                        </div>
+                        <div class="panel-input">
+                            <label for="panel3">変化やクライマックス</label>
+                            <textarea id="panel3" placeholder="意外な展開や決定的な場面" required></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Panel 4: 結 -->
+                    <div class="panel-card glass" data-panel="4">
+                        <div class="panel-meta">
+                            <span class="panel-tag">結</span>
+                            <h3>Conclusion</h3>
+                        </div>
+                        <div class="panel-input">
+                            <label for="panel4">結末とオチ</label>
+                            <textarea id="panel4" placeholder="どんな結果になった？" required></textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="action-zone">
+                <button type="submit" id="generate-btn" class="primary-button">
+                    <span class="btn-shine"></span>
+                    <span class="btn-text">プロンプトを生成する</span>
+                    <span class="btn-icon">⚡</span>
+                </button>
+            </div>
+        </form>
+
+        <section id="result-area" class="result-area hidden">
+            <div class="result-card glass">
+                <div class="result-header">
+                    <div class="result-title">
+                        <span class="icon">📋</span>
+                        <h2>生成されたプロンプト</h2>
+                    </div>
+                    <button id="copy-btn" class="secondary-button">
+                        <span class="copy-text">コピーする</span>
+                        <span class="copy-icon">✂️</span>
+                    </button>
+                </div>
+                <div class="prompt-output-container">
+                    <pre id="output-text" class="prompt-text"></pre>
+                </div>
+                <div class="usage-tips">
+                    <p><span class="tip-icon">💡</span> <strong>使い方:</strong> DALL-E
+                        3やMidjourneyなどの画像生成AIにこのテキストを貼り付けてください。</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2026 Manga Prompt Maker | Made with ❤️ for Creators</p>
+            <div class="footer-links">
+                <a href="#">Privacy</a>
+                <a href="#">Terms</a>
+                <a href="mailto:contact@example.com">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
