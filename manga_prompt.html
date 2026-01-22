@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>4コマ漫画プロンプトジェネレーター</title>
+    <meta name="description" content="AI画像生成のための4コマ漫画プロンプトを簡単に作成できるツールです。起承転結の構成に沿って、ストーリーを視覚化します。">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700&family=Noto+Sans+JP:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="glow-bg"></div>
+
+    <header>
+        <div class="logo">
+            <span class="manga-box">4</span>
+            <h1>Manga Prompt Maker</h1>
+        </div>
+        <p class="tagline">起承転結をデザインして、AIで漫画を描こう</p>
+    </header>
+
+    <main class="container">
+        <section class="config-section">
+            <div class="card glass">
+                <h2><span class="icon">🎨</span> 基本設定</h2>
+                <div class="input-grid">
+                    <div class="input-group">
+                        <label for="theme">テーマ・ジャンル</label>
+                        <input type="text" id="theme" placeholder="例：日常、ファンタジー、コメディ">
+                    </div>
+                    <div class="input-group">
+                        <label for="characters">キャラクター設定</label>
+                        <textarea id="characters" placeholder="例：元気な男の子、落ち着いた女の子"></textarea>
+                    </div>
+                    <div class="input-group">
+                        <label for="style">アートスタイル</label>
+                        <select id="style">
+                            <option value="cute manga">かわいい日常系漫画</option>
+                            <option value="shonen manga">少年漫画風</option>
+                            <option value="shojo manga">少女漫画風</option>
+                            <option value="pop art">ポップアート風</option>
+                            <option value="watercolor">水彩画風</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="panels-section">
+            <div class="panel-grid">
+                <!-- Panel 1: 起 -->
+                <div class="panel-card glass" id="p1">
+                    <div class="panel-header">
+                        <span class="panel-num">1</span>
+                        <h3>起 (Introduction)</h3>
+                    </div>
+                    <textarea id="panel1" placeholder="物語の始まり。状況や場所を説明しましょう。"></textarea>
+                </div>
+
+                <!-- Panel 2: 承 -->
+                <div class="panel-card glass" id="p2">
+                    <div class="panel-header">
+                        <span class="panel-num">2</span>
+                        <h3>承 (Development)</h3>
+                    </div>
+                    <textarea id="panel2" placeholder="出来事が動き出します。"></textarea>
+                </div>
+
+                <!-- Panel 3: 転 -->
+                <div class="panel-card glass" id="p3">
+                    <div class="panel-header">
+                        <span class="panel-num">3</span>
+                        <h3>転 (Twist)</h3>
+                    </div>
+                    <textarea id="panel3" placeholder="意外な展開やクライマックス。"></textarea>
+                </div>
+
+                <!-- Panel 4: 結 -->
+                <div class="panel-card glass" id="p4">
+                    <div class="panel-header">
+                        <span class="panel-num">4</span>
+                        <h3>結 (Conclusion)</h3>
+                    </div>
+                    <textarea id="panel4" placeholder="結末。ハッピーエンドや落ち。"></textarea>
+                </div>
+            </div>
+        </section>
+
+        <div class="action-bar">
+            <button id="generate-btn" class="primary-btn">
+                <span class="btn-text">プロンプトを生成する</span>
+                <span class="btn-icon">✨</span>
+            </button>
+        </div>
+
+        <section id="result-section" class="result-section hidden">
+            <div class="card result-card glass">
+                <div class="result-header">
+                    <h2><span class="icon">📝</span> 生成されたプロンプト</h2>
+                    <button id="copy-btn" class="secondary-btn">コピーする</button>
+                </div>
+                <div id="output-prompt" class="prompt-display"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 4コマ漫画プロンプトジェネレーター | Powered by Antigravity</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
