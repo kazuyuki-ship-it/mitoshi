@@ -1,76 +1,113 @@
 document.addEventListener('DOMContentLoaded', () => {
+    const promptForm = document.getElementById('prompt-form');
     const generateBtn = document.getElementById('generate-btn');
     const copyBtn = document.getElementById('copy-btn');
-    const resultSection = document.getElementById('result-section');
-    const outputPrompt = document.getElementById('output-prompt');
+    const resultArea = document.getElementById('result-area');
+    const outputText = document.getElementById('output-text');
 
-    generateBtn.addEventListener('click', () => {
-        // Collect inputs
-        const theme = document.getElementById('theme').value || '日常';
-        const characters = document.getElementById('characters').value || '特に指定なし';
+    // Smooth scroll function
+    const scrollToResult = () => {
+        resultArea.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
+
+    promptForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        // Collect basic settings
+        const theme = document.getElementById('theme').value;
         const style = document.getElementById('style').value;
+        const characters = document.getElementById('characters').value || 'Default consistency';
+
+        // Collect panels
         const p1 = document.getElementById('panel1').value;
         const p2 = document.getElementById('panel2').value;
         const p3 = document.getElementById('panel3').value;
         const p4 = document.getElementById('panel4').value;
 
-        if (!p1 || !p2 || !p3 || !p4) {
-            alert('すべてのコマの内容を入力してください。');
-            return;
-        }
-
-        // Generate Prompt
+        // Construct the structured prompt
         const prompt = `
-# 4-Panel Manga Structure (4コマ漫画)
-Art Style: ${style}
-Theme: ${theme}
-Character Descriptions: ${characters}
+# 4-Panel Manga Commission (Sequential Storytelling)
+## Artistic Style
+- Format: 4-panel vertical manga strip (4コマ漫画).
+- Visual Aesthetics: ${style}
+- Core Theme: ${theme}
 
-Layout: 4 vertical panels in a single strip.
+## Character Reference Data
+${characters}
 
-## Panel 1: (Ki - 起)
-Description: ${p1}
+## Narrative Sequential Layout
+### Panel 1: [Introduction - 起]
+- Description: ${p1}
 
-## Panel 2: (Sho - 承)
-Description: ${p2}
+### Panel 2: [Development - 承]
+- Description: ${p2}
 
-## Panel 3: (Ten - 転)
-Description: ${p3}
+### Panel 3: [Twist - 転]
+- Description: ${p3}
 
-## Panel 4: (Ketsu - 結)
-Description: ${p4}
+### Panel 4: [Conclusion - 結]
+- Description: ${p4}
 
-Instructions for Image Generator:
-- Maintain character consistency across all panels.
-- Use speech bubbles or visual cues as appropriate.
-- Ensure the transition between panels is clear.
+## Technical Requirements for Image Generator
+1. Maintain strict character consistency across all four panels (features, clothing, hair).
+2. Use clear panel borders to separate the story beats.
+3. Ensure the artistic style remains uniform throughout.
+4. If applicable, keep backgrounds consistent with the established theme.
         `.trim();
 
-        // Display results
-        outputPrompt.textContent = prompt;
-        resultSection.classList.remove('hidden');
-        
-        // Scroll to results
-        resultSection.scrollIntoView({ behavior: 'smooth' });
-        
-        // Button animation
-        generateBtn.classList.add('pulse');
-        setTimeout(() => generateBtn.classList.remove('pulse'), 500);
+        // Update UI
+        outputText.textContent = prompt;
+        resultArea.classList.remove('hidden');
+
+        // Button Feedback
+        generateBtn.classList.add('active');
+        const btnText = generateBtn.querySelector('.btn-text');
+        const originalText = btnText.textContent;
+        btnText.textContent = '生成完了！';
+
+        setTimeout(() => {
+            btnText.textContent = originalText;
+            generateBtn.classList.remove('active');
+        }, 1500);
+
+        // Scroll to the result
+        setTimeout(scrollToResult, 100);
     });
 
+    // Copy to Clipboard Logic
     copyBtn.addEventListener('click', () => {
-        const text = outputPrompt.textContent;
-        navigator.clipboard.writeText(text).then(() => {
-            const originalText = copyBtn.textContent;
-            copyBtn.textContent = 'コピー完了！';
+        const textToCopy = outputText.textContent;
+
+        navigator.clipboard.writeText(textToCopy).then(() => {
+            const btnText = copyBtn.querySelector('.copy-text');
+            const originalText = btnText.textContent;
+
+            btnText.textContent = 'コピーしました！';
             copyBtn.style.background = 'var(--primary)';
             copyBtn.style.color = 'var(--manga-black)';
-            
+
             setTimeout(() => {
-                copyBtn.textContent = originalText;
+                btnText.textContent = originalText;
                 copyBtn.style.background = 'transparent';
                 copyBtn.style.color = 'var(--primary)';
             }, 2000);
+        }).catch(err => {
+            console.error('Failed to copy: ', err);
+            alert('コピーに失敗しました。');
+        });
+    });
+
+    // Add visual interaction to panel cards
+    const panelCards = document.querySelectorAll('.panel-card');
+    panelCards.forEach(card => {
+        const textarea = card.querySelector('textarea');
+        textarea.addEventListener('focus', () => {
+            card.style.borderColor = 'var(--primary)';
+            card.style.transform = 'translateY(-5px) scale(1.02)';
+        });
+        textarea.addEventListener('blur', () => {
+            card.style.borderColor = 'var(--border)';
+            card.style.transform = 'translateY(0) scale(1)';
         });
     });
 });
